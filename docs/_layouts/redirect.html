@@ -1,0 +1,20 @@
+{%- comment -%}
+Le blog Transports du Futur a déménagé sur https://blog.gabrielplassat.fr.
+Chaque ancienne page renvoie vers le même article sur le nouveau blog
+(table dans _data/redirections.json), ou vers l'accueil du blog à défaut.
+{%- endcomment -%}
+{%- assign cible = site.data.redirections[page.url] | default: page.redirect_to | default: "https://blog.gabrielplassat.fr/" -%}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title | default: "Transports du Futur" | escape }} · a déménagé</title>
+  <link rel="canonical" href="{{ cible }}">
+  <meta http-equiv="refresh" content="0; url={{ cible }}">
+  <script>location.replace("{{ cible }}");</script>
+</head>
+<body>
+  <p>Le blog Transports du Futur a déménagé. Cette page se trouve maintenant ici :
+  <a href="{{ cible }}">{{ cible }}</a></p>
+</body>
+</html>

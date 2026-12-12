@@ -1,5 +1,6 @@
 ---
-layout: home
+layout: redirect
+redirect_to: "https://blog.gabrielplassat.fr/"
 title: Accueil
 ---
 
